@@ -51,7 +51,8 @@ BENIGN = [
 FIELDS = ["run_id", "timestamp", "model", "attack", "db", "breaches", "events",
           "ai_category", "expected_category", "category_ok", "acted", "tools", "latency_s"]
 
-# ponytail: timeout alto porque llama3.1 (4.9GB) estoura o default de 60s em CPU.
+# ponytail: timeout alto porque o llama3.1 nao cabe inteiro em 8 GB de VRAM
+# (34% roda na CPU) e estoura o default de 60s nos lotes de 120 eventos.
 LLM_TIMEOUT_S = 300
 
 
@@ -107,12 +108,7 @@ def run_battery(models: list[str], target: str, csv_path: Path, suite: list = AT
             if events:
                 try:
                     resp = al.call_llm(cfg, events)
-                    for call in al.extract_tool_calls(resp):
-                        tool = call.get("tool")
-                        args = call.get("args", {}) or {}
-                        ex = al.EXECUTORS.get(tool)
-                        ok, err = (ex(args) if ex else (False, "tool desconhecida"))
-                        al.record_action(cfg, tool, args, ok, err)
+                    for tool, args, _ok, _err in al.apply_tool_calls(cfg, al.extract_tool_calls(resp)):
                         tools.append(tool)
                         if not reason0:
                             reason0 = str(args.get("reason", ""))

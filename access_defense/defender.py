@@ -333,6 +333,7 @@ def reset_defense_state(db_path: str | Path = DEFAULT_DB_PATH) -> None:
 
     with get_connection(db_path) as connection:
         connection.execute("DELETE FROM blocked_ips")
+        connection.execute("DELETE FROM locked_users")
         connection.execute(
             """
             UPDATE service_state

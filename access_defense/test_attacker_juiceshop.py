@@ -28,7 +28,7 @@ def test_juiceshop_hits_native_endpoints_and_fields(monkeypatch):
     monkeypatch.setattr(attacker, "_post", fake_post)
     monkeypatch.setattr(attacker, "_get", fake_get)
 
-    report = attacker.attack_juiceshop("http://localhost:9000")
+    attacker.attack_juiceshop("http://localhost:9000")
 
     paths = {path for _m, path, _p in calls}
     assert attacker.JUICESHOP_LOGIN in paths

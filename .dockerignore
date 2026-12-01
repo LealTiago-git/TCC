@@ -9,3 +9,8 @@ logs
 *.db
 *.sqlite
 .pytest_cache
+.claude
+artigo
+*.docx
+*.log
+.env*

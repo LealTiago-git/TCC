@@ -1,23 +1,42 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Bancos locais (o demo_data.db fica versionado)
 *.db
 *.db.bak*
 !demo_data.db
+
+# Segredos e rascunhos
 .env
+.env.*
+.streamlit/secrets.toml
 ChavesOpenrouter.txt
 teste.py
 
-# Ephemeral test outputs
+# Saídas efêmeras de testes
 metrics_*.json
 logs/
+*.log
+state/
 
-# Editor / local config
-.claude/settings.local.json
-.omc/state/sessions/360aedd7-6192-4e91-b2b1-88a0d1a0ded1/session-started.json
-.omc/state/sessions/fbb42fbd-674b-4814-b2eb-fd2734ceb90f/session-started.json
-.omc/state/sessions/015fe5db-30da-4bae-b98a-3a15763c4769/session-started.json
-.omc/state/subagent-tracking.json
-.omc/state/agent-replay-015fe5db-30da-4bae-b98a-3a15763c4769.jsonl
-.omc/project-memory.json
-.gitignore
-.omc
+# Ferramentas de IA e editores (configuração local)
+.claude/
+.omc/
+CLAUDE.md
+HANDOFF_TCC.md
+.vscode/
+.idea/
+
+# Artigo e documentos do TCC (ficam fora do repositório)
+artigo/
+*.docx
+~$*
+
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store

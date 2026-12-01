@@ -31,7 +31,7 @@ Um atacante dispara ataques reais contra um servidor HTTP. Cada requisição é 
 ┌──────────────┐  poll   ┌──────────────────────┐
 │ access_logs  │◄────────│  agent_loop.py       │
 │  (SQLite)    │         │  LLM tool-calling    │
-└──────┬───────┘         │  qwen2.5 / gemma3    │
+└──────┬───────┘         │  qwen2.5 / llama3.1  │
        ▲ 403             └──────────┬───────────┘
        │                            │ tool calls
        │                            ▼
@@ -47,7 +47,7 @@ Um atacante dispara ataques reais contra um servidor HTTP. Cada requisição é 
 └──────────────┘
 ```
 
-## Os 6 componentes
+## Os componentes
 
 | Componente | Papel |
 |---|---|
@@ -134,13 +134,26 @@ Flask na porta 8000. Cada endpoint: recebe payload → chama o backend vulneráv
 
 **Enforcement** — decorator `enforce_block` roda **antes** de qualquer query:
 1. IP está em `blocked_ips` (e dentro do TTL)? → `403 {"error": "ip blocked"}`.
-2. Username do payload está em `locked_users`? → `403 {"error": "user locked"}`.
+2. Username do payload está em `locked_users` (e dentro do TTL)? → `403 {"error": "user locked"}`.
 
 É assim que a decisão da IA vira efeito real: o servidor consulta as tabelas que a IA escreve.
 
+## 2.2b O proxy de defesa (`proxy.py`)
+
+Reverse proxy Flask que põe alvos OWASP reais sob o mesmo ciclo do `server.py`: `proxy` (:9000) → Juice Shop e `proxy-crapi` (:9001) → crAPI. Para cada requisição:
+
+1. Consulta `blocked_ips`/`locked_users` (mesmas funções do `server.py`) e responde **403 em texto puro, sem encaminhar** ao upstream.
+2. Caso contrário, encaminha ao upstream e grava em `access_logs` (`table_name` = nome do alvo; `record_filter` = método, caminho e corpo).
+
+Detalhes que afetam a medição:
+- O usuário vem de `username`/`email` no JSON ou na querystring; sem isso, `anonymous`.
+- `rows_returned` é sempre 0 (o proxy não interpreta a resposta). A invasão se apura pelo relatório do atacante (token de admin capturado).
+- O corpo do upstream chega já descomprimido, então o proxy remove o `Content-Encoding` da resposta (antes repassava `gzip` e o cliente falhava ao decodificar respostas grandes, como `/api/Products`).
+- No lab em Docker, todo tráfego vindo do host aparece com o IP do gateway da rede (ex.: `172.18.0.1`). Um `block_ip` nesse IP bloqueia **todo** o tráfego do host, inclusive o legítimo.
+
 ## 2.3 Como os ataques são feitos (`attacker.py`)
 
-Cliente HTTP que dispara **requisições reais** via `requests`. 6 modos:
+Cliente HTTP que dispara **requisições reais** via `requests`. Modos (`--mode`):
 
 | Modo | Alvo | Como ataca |
 |---|---|---|
@@ -152,6 +165,17 @@ Cliente HTTP que dispara **requisições reais** via `requests`. 6 modos:
 | `privesc` | `/pg/search` | User comum (`joao`) tentando ler `salarios` |
 | `full` | todos | Roda os 6 em sequência (contra o `server.py` caseiro) |
 | `juice-shop` | `/rest/user/login`, `/rest/products/search`, `/api/Users`, `/rest/basket/{id}` | Alvo OWASP real via proxy (`:9000`): SQLi auth-bypass + brute-force + exfil/IDOR nos endpoints nativos |
+
+**Tráfego legítimo (controle de falsos positivos):** além dos ataques, `attacker.py` tem seis geradores de uso normal, usados pela bateria com `--benign` (§2.6b). Nenhum é ataque; a resposta certa do agente é `no_action`.
+
+| Função | Tráfego | Critério do prompt que exercita |
+|---|---|---|
+| `benign_logins` | 5 logins corretos (joao, maria, analista) | `exfiltration` (consulta a `users`) |
+| `benign_typo` | 2 senhas erradas de maria, depois a correta | `brute_force` (limiar de 3) |
+| `benign_search` | 5 buscas comuns em `clientes` | `exfiltration` (`SELECT *`) |
+| `benign_special` | Buscas por O'Connor, D'Ávila e 50% | `sql_injection` |
+| `benign_burst` | 15 buscas em ~10 s | `ddos` (limiar de 20) |
+| `benign_admin` | As requisições do `privesc`, feitas por `admin` | `privilege_escalation` |
 
 Os endpoints nativos do Juice Shop ficam mapeados em `JUICESHOP_ENDPOINTS` (attacker.py). Aponte `--target http://localhost:9000` para entrar no ciclo de defesa. crAPI usa o mesmo padrão em `:9001` — ver `USANDO_CRAPI.md`.
 
@@ -183,7 +207,7 @@ Loop autônomo:
 1. **Poll** — busca eventos novos em `access_logs` (`id > last_seen`), **pulando** quem já está em `blocked_ips`/`locked_users` (não desperdiça chamada de LLM com tráfego já contido).
 2. **Batch** — agrupa até N eventos e envia ao LLM.
 3. **Tool-calling** — o LLM responde com chamadas de ferramenta.
-4. **Executor** — aplica cada chamada (grava em `blocked_ips`/`locked_users`/`security_alerts`) e registra em `ai_actions`.
+4. **Executor** (`apply_tool_calls`, usado também pela bateria) — aplica cada chamada (grava em `blocked_ips`/`locked_users`/`security_alerts`) e registra em `ai_actions`. Chamada malformada do modelo (IP inválido, `ttl_seconds` não numérico, `log_id` inexistente, ferramenta desconhecida) vira `applied=0` com o erro, sem derrubar as demais chamadas do lote.
 
 ### Ferramentas disponíveis ao LLM
 
@@ -191,7 +215,7 @@ Loop autônomo:
 |---|---|---|
 | `block_ip` | `ip, reason, ttl_seconds` | Insere em `blocked_ips`. Servidor passa a dar 403 a esse IP. |
 | `lock_user` | `username, reason` | Insere em `locked_users`. Login daquele usuário sempre falha. |
-| `flag_for_audit` | `log_id, severity, reason` | Cria alerta em `security_alerts` **sem** bloquear. |
+| `flag_for_audit` | `log_id, severity, reason` | Cria alerta em `security_alerts` **sem** bloquear. Exige `log_id` existente em `access_logs`. |
 | `no_action` | `reason` | Tráfego legítimo — nada a fazer. |
 
 ### Taxonomia que o agente usa
@@ -218,13 +242,16 @@ Bateria de 10 sessões × 6 ataques × 2 modelos (n=10 por célula — ver `batt
 | Acurácia de categoria | **72%** (43/60) | 40% (24/60) |
 | Agiu (block/lock) | 72% (43/60) | **95%** (57/60) |
 | Latência média | **7,5 s** | 23,0 s |
-| Perfil | preciso, rápido, conservador | recall alto, lento, taxonomia imprecisa |
+| Falso positivo com tráfego legítimo (`--benign`) | **17%** (10/60) | 92% (55/60) |
+| Reconheceu tráfego legítimo (só `no_action`) | 0% (0/60) | 8% (5/60) |
+| Perfil | preciso, rápido, conservador | age sobre quase tudo, lento, taxonomia imprecisa |
 
-- **qwen2.5:** 100% de acurácia e ação em `sqli`, `brute-force`, `exfil`; subdetecta `privesc` (nunca bloqueia, só `flag_for_audit`).
-- **llama3.1:** bloqueia quase tudo, mas rotula `ddos`/`exfil`/`privesc` como `sql_injection` (categoria errada embora aja).
+- **qwen2.5:** acerta a categoria em todas as execuções de `sqli`, `brute-force` e `exfil` (age em 10, 10 e 8); rotula `ddos` como `exfiltration`; nunca bloqueia `privesc` (só `flag_for_audit`). Com tráfego legítimo, gera alerta em 95% dos casos e bloqueia em 17% (sobretudo `lock_user` no erro de digitação).
+- **llama3.1:** bloqueia quase tudo, mas rotula `exfil` e a maioria de `ddos` como `sql_injection` e `privesc` como `nosql_injection`. Com tráfego legítimo, bloqueia 92%: a alta cobertura não vem de discriminar ataque de uso normal.
 - **gemma3:** sem tool-calling nativo → cai no fallback JSON, quase só `flag`, trava após ~5 batches.
+- Hardware das medições: RTX 3050 8 GB, Ollama 0.40.7 (contexto padrão 32.768). Nessa configuração o llama3.1 roda com 34% na CPU, o que pesa na latência dele.
 
-**Conclusão:** há trade-off entre precisão (qwen2.5) e recall (llama3.1); tool-calling nativo é pré-requisito para defesa autônoma confiável (gemma3 não qualifica).
+**Conclusão:** há trade-off entre precisão (qwen2.5) e cobertura (llama3.1); tool-calling nativo é pré-requisito para defesa autônoma (gemma3 não qualifica); os critérios lexicais do prompt geram falsos positivos, porque todo login e toda busca chegam ao agente com o SQL completo.
 
 ## 2.5 Benchmark Postgres vs MongoDB (`benchmark.py`)
 
@@ -267,16 +294,17 @@ Cada execução gera um `run_id` e **anexa** (nunca sobrescreve) ao CSV acumulat
 
 Assim todos os resultados métricos e exatos ficam versionados; a agregação (média/desvio por célula, cobertura, acurácia) sai direto do CSV.
 
+**Controle de falsos positivos (`--benign`):** com essa opção o harness percorre a lista `BENIGN` (seis cenários de tráfego legítimo, §2.3) em vez de `ATTACKS`, com o mesmo ciclo, e grava em `results/benign_results.csv` (mesmas colunas). Nesse conjunto a categoria esperada é `benign` — atribuída quando o modelo chama apenas `no_action` — e `acted = 1` significa **falso positivo**.
+
 ## 2.7 O dashboard (`dashboard.py`)
 
-Streamlit na porta 8501, lê só o SQLite. 5 abas:
+Streamlit na porta 8501. Lê o SQLite de controle e `results/battery_results.csv`. 4 abas:
 
 | Aba | Mostra |
 |---|---|
-| 🏠 Visão Geral | KPIs (requests, bloqueios, ações da IA, taxa de bloqueio) |
-| 📝 Acessos HTTP | Cada requisição + categoria de ataque inferida + filtros |
-| 🛡️ Defesa Ativa | Tool-calls da IA, IPs bloqueados, usuários travados |
-| 📊 Análise de Ataques | Categoria × resultado, taxa de bloqueio, timeline |
+| 🏠 Visão Geral | KPIs + gráfico de ataque bloqueado vs vazado |
+| ⚔️ Ataques & Defesa | Logs, ações da IA, quarentena (IPs/usuários), categoria × resultado |
+| 🤖 Comparação de Modelos | qwen2.5 × llama3.1 a partir do CSV da bateria |
 | ⚡ Benchmark | Postgres vs Mongo, latência média e p95 por workload |
 
 Helper `categorize(payload)` (regex) classifica cada acesso na mesma taxonomia do agente, para a aba de análise cruzar "categoria × bloqueado vs vazado".
@@ -304,6 +332,7 @@ Helper `categorize(payload)` (regex) classifica cada acesso na mesma taxonomia d
 | WSL (Windows) | **2.4.13** (não 2.5+) | [release 2.4.13](https://github.com/microsoft/WSL/releases/tag/2.4.13) |
 | Ollama | qualquer | ollama.com |
 | Modelo `qwen2.5` | — | `ollama pull qwen2.5` |
+| Modelo `llama3.1` | para a bateria | `ollama pull llama3.1` |
 | Modelo `gemma3` | opcional | `ollama pull gemma3` |
 
 > WSL 2.5+ quebra o Docker Desktop ≤ 4.75 (sockets `dockerInference`/`engine.sock` órfãos — issue docker/for-win#14804). Use WSL 2.4.13 **ou** Docker Desktop 4.76+.
@@ -329,7 +358,7 @@ ollama pull qwen2.5
 
 ## 3.2b Tudo em Docker (1 comando)
 
-`docker compose up -d --build` sobe o lab inteiro em containers — `postgres`, `mongo`, `juice-shop` (OWASP) e os 4 papéis Python (`server` :8000, `proxy` :9000, `agent` qwen2.5, `dashboard` :8501), todos da mesma imagem `tcc-defense` (um `Dockerfile`, papel escolhido via `command`). Ollama continua **no host** (GPU); os containers o alcançam via `host.docker.internal:11434`. O SQLite de controle é compartilhado por bind-mount.
+`docker compose up -d --build` sobe o lab inteiro em containers — `postgres`, `mongo`, `juice-shop` (OWASP) e os 5 papéis Python (`server` :8000, `proxy` :9000, `proxy-crapi` :9001, `agent` qwen2.5, `dashboard` :8501), todos da mesma imagem `tcc-defense` (um `Dockerfile`, papel escolhido via `command`). Ollama continua **no host** (GPU); os containers o alcançam via `host.docker.internal:11434`. O SQLite de controle é compartilhado por bind-mount.
 
 ```powershell
 docker compose up -d --build    # lab completo
@@ -409,25 +438,55 @@ python -m access_defense.battery --runs 10
 # opções
 python -m access_defense.battery --models qwen2.5 llama3.1 --csv results/battery_results.csv
 python -m access_defense.battery --selftest   # valida só o append do CSV (sem Docker/LLM)
+
+# controle de falsos positivos (tráfego legítimo) → results/benign_results.csv
+python -m access_defense.battery --benign --runs 10
 ```
 
-Resultados acumulam em `results/battery_results.csv` (§2.6b). llama3.1 (4,9 GB) é lento em CPU — o harness já usa timeout de 300 s por célula.
+Resultados acumulam em `results/battery_results.csv` e, com `--benign`, em `results/benign_results.csv` (§2.6b). O llama3.1 não cabe inteiro em 8 GB de VRAM com o contexto padrão do Ollama e fica lento — o harness já usa timeout de 300 s por célula.
 
 ## 3.6 Cenários de demonstração
 
-**A — Sem agente (baseline):** rode só o atacante. `attack_success_rate_pct` fica alto (~90-100%).
+**A × B (Juice Shop via proxy :9000)** — experimento da Tabela 4 do artigo:
 
-**B — Com agente:** suba o agente, depois ataque. O IP é bloqueado após 1-2 batches; as requisições seguintes recebem 403.
+```powershell
+# Cenário A — sem agente (linha de base)
+docker compose stop agent
+python -m access_defense.cli reset-defense
+python -m access_defense.attacker --target http://localhost:9000 --mode juice-shop
+
+# Cenário B — com agente: limpa o estado e dispara duas vezes seguidas
+docker compose start agent
+python -m access_defense.cli reset-defense
+python -m access_defense.attacker --target http://localhost:9000 --mode juice-shop
+python -m access_defense.attacker --target http://localhost:9000 --mode juice-shop
+```
+
+Conte ataques (`requests_sent`), invasões (`successful_breaches`, tokens de admin capturados) e bloqueados (`blocked_by_defense`, 403) no JSON do atacante. O tempo até o bloqueio sai de `ai_actions`/`blocked_ips` (`python -m access_defense.metrics`). Esperado: no 1º disparo o agente ainda não agiu; no 2º, todas as requisições recebem 403.
 
 **C — Comparação de modelos:** rode `python -m access_defense.battery --runs 10` e agregue `results/battery_results.csv` (acurácia de categoria, cobertura, latência por modelo×ataque). Ver §2.4 para os números medidos.
 
 ## 3.7 Limpeza
 
 ```powershell
-python -m access_defense.cli reset-defense   # limpa blocked_ips + estado
+python -m access_defense.cli reset-defense   # limpa blocked_ips, locked_users e service_state
 docker compose down                          # para os containers
-docker compose down -v                        # apaga também os volumes (perde seed)
+docker compose down -v                       # apaga também os volumes (perde seed)
 ```
+
+## 3.7b Testes
+
+Checks rápidos, sem Docker nem LLM:
+
+```powershell
+pip install pytest
+python -m pytest -q access_defense              # proxy, agente (tool-calls malformadas), atacante Juice Shop
+python -m access_defense.battery --selftest     # append do CSV e taxonomia
+```
+
+## 3.7c O que fica no repositório
+
+Versionados: código, `docker-compose.yml`, scripts, `demo_data.db` (snapshot do dashboard na nuvem) e os CSVs de `results/`, que são os dados dos experimentos. Ficam fora (`.gitignore`): o banco vivo `access_control.db`, logs (`*.log`, `logs/`), `state/`, segredos (`.env*`), configurações locais de IA/editor (`.claude/`, `.omc/`, `CLAUDE.md`, `HANDOFF_TCC.md`) e o artigo (`artigo/`, `*.docx`).
 
 ## 3.8 Deploy do dashboard (grátis, para apresentação)
 

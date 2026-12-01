@@ -18,9 +18,6 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
-import time
-from datetime import datetime, timezone
-from pathlib import Path
 from typing import Any
 
 from flask import Flask, jsonify, request
@@ -65,8 +62,13 @@ def is_user_locked(username: str) -> tuple[bool, str | None]:
         # fallback: tabela não existe ainda → trata como não bloqueado.
         try:
             row = conn.execute(
-                "SELECT reason FROM locked_users WHERE username = ? LIMIT 1",
-                (username,),
+                """
+                SELECT reason FROM locked_users
+                WHERE username = ?
+                  AND (expires_at IS NULL OR expires_at > ?)
+                LIMIT 1
+                """,
+                (username, utc_now()),
             ).fetchone()
             return (bool(row), row["reason"] if row else None)
         except sqlite3.OperationalError:

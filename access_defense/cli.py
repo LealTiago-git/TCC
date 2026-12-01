@@ -197,7 +197,7 @@ def main() -> None:
     if arguments.command == "reset-defense":
         init_db(database_path)
         reset_defense_state(database_path)
-        print("Estado defensivo resetado: servico active e IPs bloqueados removidos.")
+        print("Estado defensivo resetado: servico active, IPs bloqueados e usuarios travados removidos.")
         return
 
 

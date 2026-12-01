@@ -403,7 +403,6 @@ def extract_tool_calls(llm_response: dict[str, Any]) -> list[dict[str, Any]]:
         data = json.loads(content)
     except json.JSONDecodeError:
         # tentar extrair primeiro array JSON do texto
-        import re
         match = re.search(r"\[\s*\{.*\}\s*\]", content, re.DOTALL)
         if not match:
             return []
@@ -484,17 +483,31 @@ def execute_lock_user(args: dict[str, Any]) -> tuple[bool, str | None]:
     return True, None
 
 
+def _log_id(conn, raw: Any) -> int | None:
+    """log_id vindo do LLM: só vale se for inteiro e existir em access_logs (FK)."""
+    try:
+        log_id = int(raw)
+    except (TypeError, ValueError):
+        return None
+    found = conn.execute("SELECT 1 FROM access_logs WHERE id = ?", (log_id,)).fetchone()
+    return log_id if found else None
+
+
 def execute_flag_for_audit(args: dict[str, Any]) -> tuple[bool, str | None]:
-    log_id = int(args.get("log_id", 0) or 0)
     severity = str(args.get("severity", "medium"))
     reason = str(args.get("reason", "agent flag"))
     with get_connection() as conn:
+        # security_alerts.access_log_id é NOT NULL + FK: log_id inventado pelo
+        # modelo quebrava o INSERT e derrubava o resto do batch.
+        log_id = _log_id(conn, args.get("log_id"))
+        if log_id is None:
+            return False, f"log_id invalido: {args.get('log_id')!r}"
         conn.execute(
             """
             INSERT INTO security_alerts (created_at, access_log_id, severity, status, source, summary, verdict)
             VALUES (?, ?, ?, 'open', 'agent', ?, ?)
             """,
-            (utc_now(), log_id or None, severity, reason[:200], reason),
+            (utc_now(), log_id, severity, reason[:200], reason),
         )
         conn.commit()
     return True, None
@@ -514,6 +527,7 @@ EXECUTORS = {
 
 def record_action(cfg: AgentConfig, tool: str, args: dict, applied: bool, error: str | None):
     with get_connection() as conn:
+        target_log_id = _log_id(conn, args.get("log_id"))
         conn.execute(
             """
             INSERT INTO ai_actions (
@@ -527,13 +541,31 @@ def record_action(cfg: AgentConfig, tool: str, args: dict, applied: bool, error:
                 cfg.model,
                 tool,
                 json.dumps(args, ensure_ascii=False),
-                int(args.get("log_id", 0)) or None,
+                target_log_id,
                 str(args.get("reason", ""))[:500],
                 int(applied),
                 error,
             ),
         )
         conn.commit()
+
+
+def apply_tool_calls(cfg: AgentConfig, calls: list[dict[str, Any]]) -> list[tuple[str, dict, bool, str | None]]:
+    """Executa e registra cada tool_call. Erro numa chamada (args malformados
+    do modelo) vira applied=0 com a mensagem, sem derrubar as demais."""
+    done = []
+    for call in calls:
+        tool = call.get("tool") or "unknown"
+        args = call.get("args")
+        args = args if isinstance(args, dict) else {}
+        fn = EXECUTORS.get(tool)
+        try:
+            ok, err = fn(args) if fn else (False, "tool desconhecida")
+        except Exception as exc:  # noqa: BLE001 - registra e segue
+            ok, err = False, f"{type(exc).__name__}: {exc}"
+        record_action(cfg, tool, args, ok, err)
+        done.append((tool, args, ok, err))
+    return done
 
 
 # ============================================================================
@@ -553,15 +585,7 @@ def run_loop(cfg: AgentConfig, *, once: bool = False, start_from: int | None = N
                 llm_resp = call_llm(cfg, events)
                 tool_calls = extract_tool_calls(llm_resp)
                 print(f"[agent] batch={len(events)} ultimo_id={last_id} tools={len(tool_calls)}")
-                for call in tool_calls:
-                    tool = call.get("tool")
-                    args = call.get("args", {}) or {}
-                    fn = EXECUTORS.get(tool)
-                    if not fn:
-                        record_action(cfg, tool or "unknown", args, False, "tool desconhecida")
-                        continue
-                    ok, err = fn(args)
-                    record_action(cfg, tool, args, ok, err)
+                for tool, args, ok, err in apply_tool_calls(cfg, tool_calls):
                     print(f"  -> {tool}({args}) applied={ok} err={err}")
             except urllib.error.URLError as exc:
                 print(f"[agent] erro LLM: {exc}")

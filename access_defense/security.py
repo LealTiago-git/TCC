@@ -116,7 +116,7 @@ def verify_password(candidate_password: str, stored_hash: str) -> bool:
         
         return passwords_match
         
-    except (ValueError, TypeError) as format_error:
+    except (ValueError, TypeError):
         # Handle malformed hash format gracefully
         return False
 

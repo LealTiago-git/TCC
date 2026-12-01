@@ -21,9 +21,8 @@ import json
 import statistics
 from dataclasses import asdict, dataclass
 from datetime import datetime
-from typing import Any
 
-from .database import DEFAULT_DB_PATH, get_connection
+from .database import get_connection
 
 
 # ============================================================================

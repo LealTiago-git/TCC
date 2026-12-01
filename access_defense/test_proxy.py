@@ -28,6 +28,25 @@ def test_locked_user_returns_403(monkeypatch):
     assert not sent
 
 
+def test_forward_drops_content_encoding(monkeypatch):
+    # Regressão: requests já entrega o corpo descomprimido; repassar
+    # "Content-Encoding: gzip" quebrava o cliente (ContentDecodingError).
+    class _Up:
+        status_code = 200
+        content = b'{"data": []}'
+        headers = {"Content-Type": "application/json", "Content-Encoding": "gzip"}
+
+    monkeypatch.setattr(proxy, "is_ip_blocked", lambda ip: (False, None))
+    monkeypatch.setattr(proxy, "is_user_locked", lambda u: (False, None))
+    monkeypatch.setattr(proxy, "_log", lambda *a, **k: None)
+    monkeypatch.setattr(proxy.requests, "request", lambda *a, **k: _Up())
+
+    resp = proxy.app.test_client().post("/api/x", json=[1, 2])  # corpo lista não quebra
+    assert resp.status_code == 200
+    assert "Content-Encoding" not in resp.headers
+    assert resp.get_json() == {"data": []}
+
+
 if __name__ == "__main__":
     import pytest, sys
     sys.exit(pytest.main([__file__, "-q"]))

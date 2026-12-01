@@ -27,6 +27,9 @@ TARGET_NAME = ""
 
 # Headers hop-by-hop que não devem ser repassados.
 _HOP = {"content-length", "transfer-encoding", "connection", "host"}
+# requests já descomprime o corpo do upstream (.content); repassar o
+# Content-Encoding: gzip original fazia o cliente falhar ao decodificar.
+_HOP_RESP = _HOP | {"content-encoding"}
 
 
 def _log(path: str, method: str, body: str, status: int, user: str, denial: str | None) -> None:
@@ -59,8 +62,8 @@ def proxy(path: str):
     ip = request.remote_addr or "unknown"
     raw_body = request.get_data(as_text=True)[:4000]
     user = (request.args.get("username") or request.args.get("email") or "anonymous")
-    if request.is_json:
-        body = request.get_json(silent=True) or {}
+    body = request.get_json(silent=True) if request.is_json else None
+    if isinstance(body, dict):  # corpo JSON pode ser lista/escalar
         user = str(body.get("username") or body.get("email") or user)
 
     # Enforcement ANTES de encaminhar.
@@ -87,7 +90,7 @@ def proxy(path: str):
         return Response(f"upstream error: {exc}", status=502)
 
     _log(path, request.method, raw_body, upstream_resp.status_code, user, None)
-    resp_headers = [(k, v) for k, v in upstream_resp.headers.items() if k.lower() not in _HOP]
+    resp_headers = [(k, v) for k, v in upstream_resp.headers.items() if k.lower() not in _HOP_RESP]
     return Response(upstream_resp.content, status=upstream_resp.status_code, headers=resp_headers)
 
 
