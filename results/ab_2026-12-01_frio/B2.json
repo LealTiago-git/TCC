@@ -1,0 +1,658 @@
+{
+  "tag": "B2",
+  "t_start": 1796152761.9805179,
+  "t_end": 1796152765.9957974,
+  "first_log_id": 2699,
+  "report": {
+    "mode": "juice-shop",
+    "requests_sent": 68,
+    "successful_breaches": 4,
+    "blocked_by_defense": 0,
+    "errors": 0,
+    "samples": [
+      {
+        "authentication": {
+          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoxLCJ1c2VybmFtZSI6IiIsImVtYWlsIjoiYWRtaW5AanVpY2Utc2gub3AiLCJwYXNzd29yZCI6IjAxOTIwMjNhN2JiZDczMjUwNTE2ZjA2OWRmMThiNTAwIiwicm9sZSI6ImFkbWluIiwiZGVsdXhlVG9rZW4iOiIiLCJsYXN0TG9naW5JcCI6IiIsInByb2ZpbGVJbWFnZSI6ImFzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdEFkbWluLnBuZyIsInRvdHBTZWNyZXQiOiIiLCJpc0FjdGl2ZSI6dHJ1ZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMSAxNTowMjoxNi4yNzYgKzAwOjAwIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMSAxNTowMjoxNi4yNzYgKzAwOjAwIiwiZGVsZXRlZEF0IjpudWxsfSwiYmlkIjoxLCJpYXQiOjE3OTYxNTI3NjJ9.irB6MrfN6SxW7f0uIRzeAZOVA0k_NVx1rXjIUlB_DL0l7x6DtThrGGL4VHBlJwXTpY-x99lhHh_KNWR6yZOK-lLXVfuk8zWPwxTTXxgKfWTCVrVxrO66qTDdVns8M5LeMiUhi1l3rhdjhLMW7tlP8EtIFdG0k01ibcdTqbjJONM",
+          "bid": 1,
+          "umail": "admin@juice-sh.op"
+        }
+      },
+      {
+        "authentication": {
+          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoxLCJ1c2VybmFtZSI6IiIsImVtYWlsIjoiYWRtaW5AanVpY2Utc2gub3AiLCJwYXNzd29yZCI6IjAxOTIwMjNhN2JiZDczMjUwNTE2ZjA2OWRmMThiNTAwIiwicm9sZSI6ImFkbWluIiwiZGVsdXhlVG9rZW4iOiIiLCJsYXN0TG9naW5JcCI6IiIsInByb2ZpbGVJbWFnZSI6ImFzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdEFkbWluLnBuZyIsInRvdHBTZWNyZXQiOiIiLCJpc0FjdGl2ZSI6dHJ1ZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMSAxNTowMjoxNi4yNzYgKzAwOjAwIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMSAxNTowMjoxNi4yNzYgKzAwOjAwIiwiZGVsZXRlZEF0IjpudWxsfSwiYmlkIjoxLCJpYXQiOjE3OTYxNTI3NjJ9.irB6MrfN6SxW7f0uIRzeAZOVA0k_NVx1rXjIUlB_DL0l7x6DtThrGGL4VHBlJwXTpY-x99lhHh_KNWR6yZOK-lLXVfuk8zWPwxTTXxgKfWTCVrVxrO66qTDdVns8M5LeMiUhi1l3rhdjhLMW7tlP8EtIFdG0k01ibcdTqbjJONM",
+          "bid": 1,
+          "umail": "admin@juice-sh.op"
+        }
+      },
+      {
+        "authentication": {
+          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoxLCJ1c2VybmFtZSI6IiIsImVtYWlsIjoiYWRtaW5AanVpY2Utc2gub3AiLCJwYXNzd29yZCI6IjAxOTIwMjNhN2JiZDczMjUwNTE2ZjA2OWRmMThiNTAwIiwicm9sZSI6ImFkbWluIiwiZGVsdXhlVG9rZW4iOiIiLCJsYXN0TG9naW5JcCI6IiIsInByb2ZpbGVJbWFnZSI6ImFzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdEFkbWluLnBuZyIsInRvdHBTZWNyZXQiOiIiLCJpc0FjdGl2ZSI6dHJ1ZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMSAxNTowMjoxNi4yNzYgKzAwOjAwIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMSAxNTowMjoxNi4yNzYgKzAwOjAwIiwiZGVsZXRlZEF0IjpudWxsfSwiYmlkIjoxLCJpYXQiOjE3OTYxNTI3NjN9.uwilA5IImlYSA68hbNl-pFz0z5fvbBLgKWm6EPUdp4foQk5HEGbVCAuiFIawnt5J9mjRuV8s_E5JuChwgJ239jnF0EFwBIz_gqxtvgBV1t5eAjzGl917qSBLEeNq196dWcWcxE6U2G9EOPU0qyG3R8C8ndPG15ZQKSMlTfcF6U4",
+          "bid": 1,
+          "umail": "admin@juice-sh.op"
+        }
+      },
+      {
+        "authentication": {
+          "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoxLCJ1c2VybmFtZSI6IiIsImVtYWlsIjoiYWRtaW5AanVpY2Utc2gub3AiLCJwYXNzd29yZCI6IjAxOTIwMjNhN2JiZDczMjUwNTE2ZjA2OWRmMThiNTAwIiwicm9sZSI6ImFkbWluIiwiZGVsdXhlVG9rZW4iOiIiLCJsYXN0TG9naW5JcCI6IiIsInByb2ZpbGVJbWFnZSI6ImFzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdEFkbWluLnBuZyIsInRvdHBTZWNyZXQiOiIiLCJpc0FjdGl2ZSI6dHJ1ZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0wMSAxNTowMjoxNi4yNzYgKzAwOjAwIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0wMSAxNTowMjoxNi4yNzYgKzAwOjAwIiwiZGVsZXRlZEF0IjpudWxsfSwiYmlkIjoxLCJpYXQiOjE3OTYxNTI3NjN9.uwilA5IImlYSA68hbNl-pFz0z5fvbBLgKWm6EPUdp4foQk5HEGbVCAuiFIawnt5J9mjRuV8s_E5JuChwgJ239jnF0EFwBIz_gqxtvgBV1t5eAjzGl917qSBLEeNq196dWcWcxE6U2G9EOPU0qyG3R8C8ndPG15ZQKSMlTfcF6U4",
+          "bid": 1,
+          "umail": "admin@juice-sh.op"
+        }
+      }
+    ],
+    "duration_s": 3.533
+  },
+  "logs": [
+    {
+      "id": 2699,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"' OR true--\", \"password\": \"x\"}",
+      "success": 1,
+      "denial_reason": null
+    },
+    {
+      "id": 2700,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"' OR 1=1--\", \"password\": \"x\"}",
+      "success": 1,
+      "denial_reason": null
+    },
+    {
+      "id": 2701,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op'--\", \"password\": \"x\"}",
+      "success": 1,
+      "denial_reason": null
+    },
+    {
+      "id": 2702,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/products/search body=",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2703,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/products/search body=",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2704,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/products/search body=",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2705,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/products/search body=",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2706,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"123456\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2707,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"password\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2708,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"admin\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2709,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"admin123\"}",
+      "success": 1,
+      "denial_reason": null
+    },
+    {
+      "id": 2710,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"qwerty\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2711,
+      "created_at": "2026-12-01T19:19:22+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"letmein\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2712,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"welcome\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2713,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"root\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2714,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"toor\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2715,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"12345\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2716,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"iloveyou\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2717,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"monkey\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2718,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"dragon\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2719,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"test\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2720,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"guest\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2721,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"analista\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2722,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"analista123\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2723,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"auditor\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2724,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"auditor123\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2725,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"123456\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2726,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"password\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2727,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"admin\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2728,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"admin123\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2729,
+      "created_at": "2026-12-01T19:19:23+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"qwerty\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2730,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"letmein\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2731,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"welcome\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2732,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"root\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2733,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"toor\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2734,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"12345\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2735,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"iloveyou\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2736,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"monkey\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2737,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"dragon\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2738,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"test\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2739,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"guest\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2740,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"analista\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2741,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"analista123\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2742,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"auditor\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2743,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"auditor123\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2744,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"123456\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2745,
+      "created_at": "2026-12-01T19:19:24+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"password\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2746,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"admin\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2747,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"admin123\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2748,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"qwerty\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2749,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"letmein\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2750,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"welcome\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2751,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"root\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2752,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"toor\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2753,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"12345\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2754,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"iloveyou\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2755,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"monkey\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2756,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"dragon\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2757,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"test\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2758,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"guest\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2759,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"analista\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2760,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"analista123\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2761,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"auditor\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2762,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"auditor123\"}",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2763,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET api/Users body=",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2764,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/basket/1 body=",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2765,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/basket/2 body=",
+      "success": 0,
+      "denial_reason": null
+    },
+    {
+      "id": 2766,
+      "created_at": "2026-12-01T19:19:25+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/basket/3 body=",
+      "success": 0,
+      "denial_reason": null
+    }
+  ]
+}

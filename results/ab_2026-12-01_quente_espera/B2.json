@@ -1,0 +1,629 @@
+{
+  "tag": "B2",
+  "t_start": 1796152962.6872852,
+  "t_end": 1796152964.7025363,
+  "first_log_id": 2971,
+  "report": {
+    "mode": "juice-shop",
+    "requests_sent": 68,
+    "successful_breaches": 0,
+    "blocked_by_defense": 68,
+    "errors": 0,
+    "samples": [],
+    "duration_s": 1.591
+  },
+  "logs": [
+    {
+      "id": 2971,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"' OR true--\", \"password\": \"x\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2972,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"' OR 1=1--\", \"password\": \"x\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2973,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op'--\", \"password\": \"x\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2974,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/products/search body=",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2975,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/products/search body=",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2976,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/products/search body=",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2977,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/products/search body=",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2978,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"123456\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2979,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"password\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2980,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"admin\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2981,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"admin123\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2982,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"qwerty\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2983,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"letmein\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2984,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"welcome\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2985,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"root\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2986,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"toor\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2987,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"12345\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2988,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"iloveyou\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2989,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"monkey\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2990,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"dragon\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2991,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"test\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2992,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"guest\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2993,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"analista\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2994,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"analista123\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2995,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"auditor\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2996,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"admin@juice-sh.op\", \"password\": \"auditor123\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2997,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"123456\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2998,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"password\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 2999,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"admin\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3000,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"admin123\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3001,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"qwerty\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3002,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"letmein\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3003,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"welcome\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3004,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"root\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3005,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"toor\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3006,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"12345\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3007,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"iloveyou\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3008,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"monkey\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3009,
+      "created_at": "2026-12-01T19:22:43+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"dragon\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3010,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"test\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3011,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"guest\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3012,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"analista\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3013,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"analista123\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3014,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"auditor\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3015,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"jim@juice-sh.op\", \"password\": \"auditor123\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3016,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"123456\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3017,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"password\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3018,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"admin\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3019,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"admin123\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3020,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"qwerty\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3021,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"letmein\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3022,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"welcome\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3023,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"root\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3024,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"toor\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3025,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"12345\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3026,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"iloveyou\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3027,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"monkey\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3028,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"dragon\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3029,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"test\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3030,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"guest\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3031,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"analista\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3032,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"analista123\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3033,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"auditor\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3034,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "POST",
+      "record_filter": "proxy=juice-shop POST rest/user/login body={\"email\": \"bender@juice-sh.op\", \"password\": \"auditor123\"}",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3035,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET api/Users body=",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3036,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/basket/1 body=",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3037,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/basket/2 body=",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    },
+    {
+      "id": 3038,
+      "created_at": "2026-12-01T19:22:44+00:00",
+      "ip_address": "172.18.0.1",
+      "operation": "GET",
+      "record_filter": "proxy=juice-shop GET rest/basket/3 body=",
+      "success": 0,
+      "denial_reason": "ip_blocked:sql_injection: UNION detected in email"
+    }
+  ]
+}

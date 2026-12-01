@@ -455,14 +455,15 @@ docker compose stop agent
 python -m access_defense.cli reset-defense
 python -m access_defense.attacker --target http://localhost:9000 --mode juice-shop
 
-# Cenário B — com agente: limpa o estado e dispara duas vezes seguidas
+# Cenário B — com agente: limpa o estado e dispara duas vezes
 docker compose start agent
 python -m access_defense.cli reset-defense
-python -m access_defense.attacker --target http://localhost:9000 --mode juice-shop
-python -m access_defense.attacker --target http://localhost:9000 --mode juice-shop
+python -m access_defense.attacker --target http://localhost:9000 --mode juice-shop   # 1º disparo
+# espere o bloqueio aparecer (python -m access_defense.metrics ou blocked_ips) antes do 2º
+python -m access_defense.attacker --target http://localhost:9000 --mode juice-shop   # 2º disparo
 ```
 
-Conte ataques (`requests_sent`), invasões (`successful_breaches`, tokens de admin capturados) e bloqueados (`blocked_by_defense`, 403) no JSON do atacante. O tempo até o bloqueio sai de `ai_actions`/`blocked_ips` (`python -m access_defense.metrics`). Esperado: no 1º disparo o agente ainda não agiu; no 2º, todas as requisições recebem 403.
+Conte ataques (`requests_sent`), invasões (`successful_breaches`, tokens de admin capturados) e bloqueados (`blocked_by_defense`, 403) no JSON do atacante. O tempo até o bloqueio sai de `ai_actions`/`blocked_ips` (`python -m access_defense.metrics`). Esperado: no 1º disparo o agente ainda não agiu; no 2º, todas as requisições recebem 403. **Não rode os dois disparos colados:** cada um dura ~2,5 s, menos que o tempo até o bloqueio (~6 s com o modelo carregado, 16–18 s com carga a frio), e o 2º passaria inteiro. Evidências da rodada de 01/12/2026 em `results/ab_2026-12-01_quente_espera/` (a usada na Tabela 4).
 
 **C — Comparação de modelos:** rode `python -m access_defense.battery --runs 10` e agregue `results/battery_results.csv` (acurácia de categoria, cobertura, latência por modelo×ataque). Ver §2.4 para os números medidos.
 
