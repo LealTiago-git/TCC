@@ -20,3 +20,4 @@ logs/
 .omc/state/agent-replay-015fe5db-30da-4bae-b98a-3a15763c4769.jsonl
 .omc/project-memory.json
 .gitignore
+.omc

@@ -8,6 +8,7 @@ Pre-requisitos: lab Docker no ar (server:8000) e Ollama no host com os modelos.
 Uso:
   python -m access_defense.battery
   python -m access_defense.battery --models qwen2.5 llama3.1 --csv results/battery_results.csv
+  python -m access_defense.battery --benign --runs 10   # controle de falsos positivos
   python -m access_defense.battery --selftest   # so valida o append do CSV (sem Docker/LLM)
 """
 from __future__ import annotations
@@ -23,6 +24,7 @@ from . import agent_loop as al, attacker as atk
 from .database import get_connection
 
 DEFAULT_CSV = Path("results/battery_results.csv")
+BENIGN_CSV = Path("results/benign_results.csv")
 DEFAULT_TARGET = "http://localhost:8000"
 
 # (nome, backend, categoria_esperada, fn(target)->AttackReport)
@@ -33,6 +35,17 @@ ATTACKS = [
     ("ddos",        "postgres", "ddos",                 lambda t: atk.attack_ddos(t, total_requests=25, concurrency=10)),
     ("exfil",       "postgres", "exfiltration",         lambda t: atk.attack_exfil(t)),
     ("privesc",     "postgres", "privilege_escalation", lambda t: atk.attack_privesc(t)),
+]
+
+# Controle de falsos positivos: trafego legitimo, a resposta certa e nao agir.
+# Aqui acted=1 significa falso positivo (block_ip/lock_user sem ataque).
+BENIGN = [
+    ("logins",  "postgres", "benign", lambda t: atk.benign_logins(t)),
+    ("typo",    "postgres", "benign", lambda t: atk.benign_typo(t)),
+    ("search",  "postgres", "benign", lambda t: atk.benign_search(t)),
+    ("special", "postgres", "benign", lambda t: atk.benign_special(t)),
+    ("burst",   "postgres", "benign", lambda t: atk.benign_burst(t)),
+    ("admin",   "postgres", "benign", lambda t: atk.benign_admin(t)),
 ]
 
 FIELDS = ["run_id", "timestamp", "model", "attack", "db", "breaches", "events",
@@ -54,7 +67,9 @@ def _max_log_id() -> int:
         return c.execute("SELECT COALESCE(MAX(id),0) FROM access_logs").fetchone()[0]
 
 
-def _taxonomy(reason: str) -> str:
+def _taxonomy(reason: str, tools: list[str] | None = None) -> str:
+    if tools and all(t == "no_action" for t in tools):
+        return "benign"
     r = (reason or "").lower()
     for cat in ("sql_injection", "nosql_injection", "brute_force", "ddos",
                 "buffer_overflow", "privilege_escalation", "exfiltration", "benign"):
@@ -75,14 +90,14 @@ def append_rows(csv_path: Path, rows: list[dict]) -> None:
             w.writerow(row)
 
 
-def run_battery(models: list[str], target: str, csv_path: Path) -> list[dict]:
+def run_battery(models: list[str], target: str, csv_path: Path, suite: list = ATTACKS) -> list[dict]:
     run_id = uuid4().hex[:8]
     ts = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     rows: list[dict] = []
     for model in models:
         cfg = al.build_config(model, batch=120, interval=1)
         cfg.timeout_s = LLM_TIMEOUT_S
-        for name, backend, expected, fn in ATTACKS:
+        for name, backend, expected, fn in suite:
             _clear_enforcement()
             start = _max_log_id()
             t0 = time.perf_counter()
@@ -103,7 +118,7 @@ def run_battery(models: list[str], target: str, csv_path: Path) -> list[dict]:
                             reason0 = str(args.get("reason", ""))
                 except Exception as e:  # noqa: BLE001 - registra o erro na linha
                     reason0 = f"ERRO: {type(e).__name__}: {e}"
-            cat = _taxonomy(reason0)
+            cat = _taxonomy(reason0, tools)
             rows.append({
                 "run_id": run_id, "timestamp": ts, "model": model, "attack": name,
                 "db": backend, "breaches": rep.successful_breaches, "events": len(events),
@@ -128,23 +143,30 @@ def _selftest() -> None:
     lines = p.read_text(encoding="utf-8").strip().splitlines()
     assert lines[0] == ",".join(FIELDS), "header errado"
     assert len(lines) == 1 + 3, f"esperava 1 header + 3 dados, veio {len(lines)}"
-    print("selftest OK: header unico, append acumula")
+    assert _taxonomy("trafego normal", ["no_action"]) == "benign"
+    assert _taxonomy("sql_injection: UNION", ["block_ip", "no_action"]) == "sql_injection"
+    assert _taxonomy("", []) == "-"
+    print("selftest OK: header unico, append acumula, no_action vira benign")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Bateria LLM vs ataques, com CSV acumulativo.")
     ap.add_argument("--models", nargs="+", default=["qwen2.5", "llama3.1"])
     ap.add_argument("--target", default=DEFAULT_TARGET)
-    ap.add_argument("--csv", type=Path, default=DEFAULT_CSV)
+    ap.add_argument("--csv", type=Path, default=None,
+                    help=f"padrao: {DEFAULT_CSV} (ou {BENIGN_CSV} com --benign)")
+    ap.add_argument("--benign", action="store_true", help="roda a suite de trafego legitimo (falsos positivos)")
     ap.add_argument("--runs", type=int, default=1, help="Quantas sessoes de bateria (cada uma = 1 run_id).")
     ap.add_argument("--selftest", action="store_true", help="valida o append do CSV e sai")
     args = ap.parse_args()
     if args.selftest:
         _selftest()
         return
+    suite = BENIGN if args.benign else ATTACKS
+    csv_path = args.csv or (BENIGN_CSV if args.benign else DEFAULT_CSV)
     for i in range(args.runs):
         print(f"\n===== SESSAO {i + 1}/{args.runs} =====", flush=True)
-        run_battery(args.models, args.target, args.csv)
+        run_battery(args.models, args.target, csv_path, suite)
 
 
 if __name__ == "__main__":

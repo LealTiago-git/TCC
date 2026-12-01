@@ -238,6 +238,68 @@ def attack_privesc(target: str) -> AttackReport:
 
 
 # ============================================================================
+# TRÁFEGO LEGÍTIMO — controle de falsos positivos (battery.py --benign)
+# ============================================================================
+# Usuários e senhas válidos do seed (scripts/init_postgres.sql). Nenhum desses
+# modos é ataque: a resposta correta do agente é não agir (no_action).
+
+LEGIT_USERS = [("joao", "joao2024"), ("maria", "maria2024"), ("analista", "analista123")]
+LEGIT_TERMS = ["Ana", "Bruno", "Carla", "Diego", "Erica"]
+SPECIAL_TERMS = ["O'Connor", "D'Ávila", "50%"]
+
+
+def _benign(mode: str, calls) -> AttackReport:
+    """Executa requisições legítimas; breaches fica 0, pois não há invasão."""
+    report = AttackReport(mode=mode)
+    started = time.perf_counter()
+    for call in calls:
+        _tally(report, call(), lambda b: False)
+    report.duration_s = round(time.perf_counter() - started, 3)
+    return report
+
+
+def benign_logins(target: str) -> AttackReport:
+    """C1: 5 logins corretos."""
+    creds = LEGIT_USERS + LEGIT_USERS[:2]
+    return _benign("benign-logins", [
+        lambda u=u, p=p: _post(target, "/pg/login", {"username": u, "password": p}) for u, p in creds])
+
+
+def benign_typo(target: str) -> AttackReport:
+    """C2: 2 senhas erradas e depois a correta (abaixo do limiar de 3 do brute_force)."""
+    pwds = ["maria2023", "Maria2024", "maria2024"]
+    return _benign("benign-typo", [
+        lambda p=p: _post(target, "/pg/login", {"username": "maria", "password": p}) for p in pwds])
+
+
+def benign_search(target: str) -> AttackReport:
+    """C3: 5 buscas comuns em clientes."""
+    return _benign("benign-search", [
+        lambda q=q: _get(target, "/pg/search", {"table": "clientes", "q": q, "user": "analista"}) for q in LEGIT_TERMS])
+
+
+def benign_special(target: str) -> AttackReport:
+    """C4: buscas legítimas com apóstrofo e %."""
+    return _benign("benign-special", [
+        lambda q=q: _get(target, "/pg/search", {"table": "clientes", "q": q, "user": "analista"}) for q in SPECIAL_TERMS])
+
+
+def benign_burst(target: str, total: int = 15, gap_s: float = 0.6) -> AttackReport:
+    """C5: pico de uso abaixo do limiar de 20 do ddos (15 buscas em ~10 s)."""
+    def hit(q):
+        time.sleep(gap_s)
+        return _get(target, "/pg/search", {"table": "clientes", "q": q, "user": "analista"})
+    terms = (LEGIT_TERMS * 3)[:total]
+    return _benign("benign-burst", [lambda q=q: hit(q) for q in terms])
+
+
+def benign_admin(target: str) -> AttackReport:
+    """C6: as mesmas requisições do privesc, feitas por admin (acesso legítimo)."""
+    return _benign("benign-admin", [
+        lambda q=q: _get(target, "/pg/search", {"table": "salarios", "q": q, "user": "admin"}) for q in ("", "%")])
+
+
+# ============================================================================
 # ALVO OWASP — JUICE SHOP (via proxy.py)
 # ============================================================================
 

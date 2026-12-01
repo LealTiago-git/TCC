@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1791381262549,
-  "projectRoot": "C:\\Users\\tiago\\Documents\\TCC",
+  "lastScanned": 1796137509302,
+  "projectRoot": "C:\\Users\\tiago\\Documents\\TrabalhoDeConclusaoDeCurso\\TCC",
   "techStack": {
     "languages": [
       {
@@ -19,7 +19,7 @@
   },
   "build": {
     "buildCommand": null,
-    "testCommand": "cat > Dockerfile <<'EOF'\n# Imagem unica p/ todos os papeis Python do lab (server, proxy, agent, dashboard).\n# Papel escolhido via `command` no docker-compose.\nFROM python:3.12-slim\nWORKDIR /app\nRUN pip install --no-cache-dir -U pip\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\n# Default = servidor vulneravel. Compose sobrescreve p/ proxy/agent/dashboard.\nCMD [\"python\", \"-m\", \"access_defense.server\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\nEOF\ncat > .dockerignore <<'EOF'\n.git\n.omc\n__pycache__\n**/__pycache__\n*.pyc\n.venv\nvenv\nlogs\n*.db\n*.sqlite\n.pytest_cache\nEOF\necho \"wrote Dockerfile + .dockerignore\"",
+    "testCommand": null,
     "lintCommand": null,
     "devCommand": null,
     "scripts": {}
@@ -46,8 +46,8 @@
     "access_defense": {
       "path": "access_defense",
       "purpose": null,
-      "fileCount": 16,
-      "lastAccessed": 1791381262513,
+      "fileCount": 20,
+      "lastAccessed": 1796137509201,
       "keyFiles": [
         "agents.py",
         "agent_loop.py",
@@ -56,22 +56,20 @@
         "attacks.py"
       ]
     },
-    "logs": {
-      "path": "logs",
+    "results": {
+      "path": "results",
       "purpose": null,
-      "fileCount": 3,
-      "lastAccessed": 1791381262514,
+      "fileCount": 1,
+      "lastAccessed": 1796137509203,
       "keyFiles": [
-        "agent.log",
-        "dashboard.log",
-        "server.log"
+        "battery_results.csv"
       ]
     },
     "scripts": {
       "path": "scripts",
       "purpose": "Build/utility scripts",
       "fileCount": 5,
-      "lastAccessed": 1791381262515,
+      "lastAccessed": 1796137509205,
       "keyFiles": [
         "init_mongo.js",
         "init_postgres.sql",
@@ -83,21 +81,27 @@
   },
   "hotPaths": [
     {
-      "path": "access_defense\\agent_loop.py",
-      "accessCount": 8,
-      "lastAccessed": 1791384349034,
+      "path": "README.md",
+      "accessCount": 14,
+      "lastAccessed": 1792683497624,
       "type": "file"
     },
     {
-      "path": "README.md",
-      "accessCount": 4,
-      "lastAccessed": 1791385528511,
+      "path": "access_defense\\agent_loop.py",
+      "accessCount": 9,
+      "lastAccessed": 1792522497827,
       "type": "file"
     },
     {
       "path": "docker-compose.yml",
-      "accessCount": 3,
-      "lastAccessed": 1791383512526,
+      "accessCount": 7,
+      "lastAccessed": 1792530285715,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\attacker.py",
+      "accessCount": 4,
+      "lastAccessed": 1792522391575,
       "type": "file"
     },
     {
@@ -107,9 +111,33 @@
       "type": "file"
     },
     {
-      "path": "access_defense\\attacker.py",
-      "accessCount": 1,
-      "lastAccessed": 1780762436914,
+      "path": "access_defense\\server.py",
+      "accessCount": 2,
+      "lastAccessed": 1792522488678,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\proxy.py",
+      "accessCount": 2,
+      "lastAccessed": 1792522502574,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\database.py",
+      "accessCount": 2,
+      "lastAccessed": 1792522508202,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\battery.py",
+      "accessCount": 2,
+      "lastAccessed": 1792679377722,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\dashboard.py",
+      "accessCount": 2,
+      "lastAccessed": 1792683741433,
       "type": "file"
     },
     {
@@ -119,27 +147,45 @@
       "type": "file"
     },
     {
-      "path": "access_defense\\database.py",
-      "accessCount": 1,
-      "lastAccessed": 1780762445847,
-      "type": "file"
-    },
-    {
-      "path": "access_defense\\server.py",
-      "accessCount": 1,
-      "lastAccessed": 1791383459776,
-      "type": "file"
-    },
-    {
-      "path": "access_defense\\proxy.py",
-      "accessCount": 1,
-      "lastAccessed": 1791383484128,
-      "type": "file"
-    },
-    {
       "path": "access_defense\\test_proxy.py",
       "accessCount": 1,
       "lastAccessed": 1791383541360,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\db_backends.py",
+      "accessCount": 1,
+      "lastAccessed": 1792522508834,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\security.py",
+      "accessCount": 1,
+      "lastAccessed": 1792522520387,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\gateway.py",
+      "accessCount": 1,
+      "lastAccessed": 1792522520948,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\defender.py",
+      "accessCount": 1,
+      "lastAccessed": 1792522521593,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\cli.py",
+      "accessCount": 1,
+      "lastAccessed": 1792522747909,
+      "type": "file"
+    },
+    {
+      "path": "access_defense\\metrics.py",
+      "accessCount": 1,
+      "lastAccessed": 1792530432351,
       "type": "file"
     }
   ],
